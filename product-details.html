@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&F - Product Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #fdfdfd; padding-bottom: 100px; }
+
+        header { position: absolute; top: 0; width: 100%; display: flex; justify-content: space-between; padding: 15px; z-index: 10; }
+        .icon-btn { background: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer; }
+        
+        .product-img-box { width: 100%; height: 350px; background: #fff; display: flex; align-items: center; justify-content: center; }
+        .product-img-box img { max-width: 90%; max-height: 90%; object-fit: contain; }
+
+        .content { padding: 20px; background: white; border-radius: 25px 25px 0 0; margin-top: -20px; position: relative; }
+        .p-name { font-size: 20px; font-weight: bold; }
+        .p-price { font-size: 22px; color: #27ae60; font-weight: 800; margin: 10px 0; }
+        
+        .section-title { font-size: 14px; font-weight: 700; margin: 20px 0 10px; color: #444; text-transform: uppercase; }
+
+        /* SIZE & COLOR SELECTION */
+        .options-flex { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+        .size-box { width: 45px; height: 40px; border: 1.5px solid #eee; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: bold; }
+        .size-box.active { border-color: #fb641b; color: #fb641b; background: #fff5f0; }
+
+        .color-circle { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #eee; cursor: pointer; }
+        .color-circle.active { border-color: #333; transform: scale(1.1); }
+
+        /* REVIEW SECTION */
+        .review-form { background: #f9f9f9; padding: 15px; border-radius: 12px; margin-top: 10px; }
+        .star-rating i { color: #ddd; font-size: 18px; cursor: pointer; }
+        .star-rating i.active { color: #f1c40f; }
+        .review-input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin: 10px 0; outline: none; }
+
+        /* RELATED PRODUCTS */
+        .related-grid { display: flex; overflow-x: auto; gap: 15px; padding-bottom: 10px; scrollbar-width: none; }
+        .related-card { min-width: 130px; background: white; border-radius: 10px; padding: 8px; border: 1px solid #eee; }
+        .related-card img { width: 100%; height: 80px; object-fit: contain; }
+
+        .footer { position: fixed; bottom: 0; width: 100%; background: white; padding: 12px; display: flex; gap: 10px; border-top: 1px solid #eee; z-index: 100; }
+        .btn-cart { flex: 1; padding: 15px; background: #333; color: white; border: none; border-radius: 8px; font-weight: bold; }
+        .btn-buy { flex: 1; padding: 15px; background: #fb641b; color: white; border: none; border-radius: 8px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="icon-btn" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i></div>
+        <div class="icon-btn"><i class="fa-solid fa-heart"></i></div>
+    </header>
+
+    <div class="product-img-box">
+        <img src="https://via.placeholder.com/300" id="main-img">
+    </div>
+
+    <div class="content">
+        <h1 class="p-name">D&F Premium Cotton Hoodie</h1>
+        <div class="p-price">₹1,299</div>
+
+        <p class="section-title">Select Size</p>
+        <div class="options-flex">
+            <div class="size-box" onclick="selectSize(this)">S</div>
+            <div class="size-box" onclick="selectSize(this)">M</div>
+            <div class="size-box" onclick="selectSize(this)">L</div>
+            <div class="size-box" onclick="selectSize(this)">XL</div>
+        </div>
+
+        <p class="section-title">Select Color</p>
+        <div class="options-flex">
+            <div class="color-circle" style="background: black;" onclick="selectColor(this)"></div>
+            <div class="color-circle" style="background: navy;" onclick="selectColor(this)"></div>
+            <div class="color-circle" style="background: maroon;" onclick="selectColor(this)"></div>
+        </div>
+
+        <p class="section-title">Description</p>
+        <p style="font-size: 13px; color: #666; line-height: 1.5;">
+            Premium cotton hoodie with soft inner lining. Perfect for winter style and comfort.
+        </p>
+
+        <p class="section-title">Ratings & Reviews</p>
+        <div class="review-form">
+            <div class="star-rating">
+                <i class="fa-solid fa-star active" onclick="setStar(1)"></i>
+                <i class="fa-solid fa-star active" onclick="setStar(2)"></i>
+                <i class="fa-solid fa-star active" onclick="setStar(3)"></i>
+                <i class="fa-solid fa-star" onclick="setStar(4)"></i>
+                <i class="fa-solid fa-star" onclick="setStar(5)"></i>
+            </div>
+            <textarea class="review-input" placeholder="Share your experience..."></textarea>
+            <input type="file" id="review-img" accept="image/*" style="font-size: 12px; margin-bottom: 10px;">
+            <button class="btn-buy" style="padding: 8px 15px; width: auto; font-size: 12px;">Submit</button>
+        </div>
+
+        <p class="section-title">Related Products</p>
+        <div class="related-grid">
+            <div class="related-card">
+                <img src="https://via.placeholder.com/100">
+                <p style="font-size: 11px; margin-top:5px;">Winter Jacket</p>
+                <b style="font-size: 12px;">₹1,999</b>
+            </div>
+            <div class="related-card">
+                <img src="https://via.placeholder.com/100">
+                <p style="font-size: 11px; margin-top:5px;">Woolen Cap</p>
+                <b style="font-size: 12px;">₹299</b>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <button class="btn-cart" onclick="addToCart()">Add to Cart</button>
+        <button class="btn-buy" onclick="buyNow()">Buy Now</button>
+    </div>
+
+    <script>
+        let selSize = "";
+        let selColor = "";
+
+        function selectSize(el) {
+            document.querySelectorAll('.size-box').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            selSize = el.innerText;
+        }
+
+        function selectColor(el) {
+            document.querySelectorAll('.color-circle').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            selColor = el.style.background;
+        }
+
+        function addToCart() {
+            if(!selSize || !selColor) { alert("Pehle Size aur Color select karein!"); return; }
+            alert("Added to cart: Size " + selSize);
+        }
+
+        function buyNow() {
+            if(!selSize || !selColor) { alert("Pehle Size aur Color select karein!"); return; }
+            window.location.href = 'cart.html';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - D&F Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f4f4f4; padding-bottom: 80px; }
+
+        header { background: #fff; padding: 15px; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        header i { font-size: 20px; margin-right: 15px; cursor: pointer; }
+
+        .container { padding: 15px; }
+        .cart-item { background: #fff; padding: 15px; border-radius: 10px; display: flex; margin-bottom: 10px; align-items: center; }
+        .item-info { margin-left: 15px; }
+        .item-price { color: #27ae60; font-weight: bold; }
+
+        /* Checkout Modal */
+        #checkout-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); display: none; z-index: 1000;
+            justify-content: center; align-items: flex-end;
+        }
+
+        .modal-content {
+            background: #fff; width: 100%; max-width: 500px; padding: 20px;
+            border-radius: 20px 20px 0 0; max-height: 90vh; overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+        .form-row { display: flex; gap: 10px; }
+        .input-group { margin-bottom: 12px; flex: 1; }
+        .input-group label { display: block; font-size: 12px; margin-bottom: 4px; color: #666; font-weight: 600; }
+        .input-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+
+        .pay-options { display: flex; gap: 10px; margin: 15px 0; }
+        .pay-opt { flex: 1; border: 1px solid #ddd; padding: 12px; text-align: center; border-radius: 8px; cursor: pointer; }
+        .pay-opt.active { border: 2px solid #fb641b; color: #fb641b; background: #fff5f0; font-weight: bold; }
+
+        .bottom-bar { position: fixed; bottom: 0; width: 100%; background: #fff; padding: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 500; }
+        .btn-main { background: #fb641b; color: #fff; border: none; padding: 12px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <i class="fa-solid fa-arrow-left" onclick="history.back()"></i>
+        <h2>Checkout</h2>
+    </header>
+
+    <div class="container">
+        <div class="cart-item">
+            <img src="https://via.placeholder.com/70" width="70" style="border-radius: 8px;">
+            <div class="item-info">
+                <h3>D&F Premium Item</h3>
+                <p class="item-price">₹4,599</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-bar">
+        <div><p style="font-size:12px;">Total</p><strong>₹4,599</strong></div>
+        <button class="btn-main" onclick="showCheckout()">Proceed to Buy</button>
+    </div>
+
+    <div id="checkout-modal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:10px;">
+                <h3 style="font-size:18px;">Delivery Details</h3>
+                <i class="fa-solid fa-xmark" style="font-size:20px; cursor:pointer;" onclick="hideCheckout()"></i>
+            </div>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="uName" placeholder="Enter your full name">
+            </div>
+
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input type="number" id="uPhone" placeholder="10-digit mobile number">
+            </div>
+
+            <div class="input-group">
+                <label>Full Address</label>
+                <input type="text" id="uAddr" placeholder="House No, Building, Street">
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Pincode</label>
+                    <input type="number" id="uPin" placeholder="6-digit PIN">
+                </div>
+                <div class="input-group">
+                    <label>District</label>
+                    <input type="text" id="uDist" placeholder="District">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>State</label>
+                <input type="text" id="uState" placeholder="Enter State">
+            </div>
+
+            <p style="font-size:13px; font-weight:bold; margin-top:10px;">Payment Method:</p>
+            <div class="pay-options">
+                <div class="pay-opt active" id="cod" onclick="selectPay('COD')">
+                    <i class="fa-solid fa-truck"></i><br>COD
+                </div>
+                <div class="pay-opt" id="online" onclick="selectPay('ONLINE')">
+                    <i class="fa-solid fa-credit-card"></i><br>Online Pay
+                </div>
+            </div>
+
+            <button class="btn-main" style="width:100%; padding:15px; font-size:16px;" onclick="handleOrder()">Confirm Order</button>
+        </div>
+    </div>
+
+    <script>
+        let paymentMethod = "COD";
+        const totalAmount = 4599; // Total amount in INR
+
+        function showCheckout() { document.getElementById('checkout-modal').style.display = 'flex'; }
+        function hideCheckout() { document.getElementById('checkout-modal').style.display = 'none'; }
+
+        function selectPay(method) {
+            paymentMethod = method;
+            document.getElementById('cod').classList.toggle('active', method === 'COD');
+            document.getElementById('online').classList.toggle('active', method === 'ONLINE');
+        }
+
+        function handleOrder() {
+            const name = document.getElementById('uName').value;
+            const phone = document.getElementById('uPhone').value;
+            const addr = document.getElementById('uAddr').value;
+            const pin = document.getElementById('uPin').value;
+            const dist = document.getElementById('uDist').value;
+            const state = document.getElementById('uState').value;
+
+            if(!name || !phone || !addr || !pin || !dist || !state) {
+                alert("Bhai, saare details bharo tabhi order hoga!");
+                return;
+            }
+
+            if(paymentMethod === "COD") {
+                alert("Order Successful! Cash on Delivery confirmed.");
+                window.location.href = "profile.html";
+            } else {
+                openRazorpay();
+            }
+        }
+
+        function openRazorpay() {
+            // Yahan check karein ki Razorpay script sahi se load hui hai
+            if (typeof Razorpay === 'undefined') {
+                alert("Razorpay is not loading. Check your internet.");
+                return;
+            }
+
+            const options = {
+                "key": "YOUR_RAZORPAY_KEY_ID", // Yahan apni Key ID dalein
+                "amount": totalAmount * 100, // Paise mein
+                "currency": "INR",
+                "name": "D&F Store",
+                "description": "Purchase Payment",
+                "image": "https://via.placeholder.com/100",
+                "handler": function (response){
+                    alert("Payment Success! ID: " + response.razorpay_payment_id);
+                    window.location.href = "profile.html";
+                },
+                "prefill": {
+                    "name": document.getElementById('uName').value,
+                    "contact": document.getElementById('uPhone').value
+                },
+                "theme": { "color": "#fb641b" }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.open();
+        }
+    </script>
+</body>
+</html>

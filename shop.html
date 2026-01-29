@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&F Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f8f9fa; padding-bottom: 70px; } /* Bottom nav space */
+
+        /* Header */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px; background: #fff; position: sticky; top: 0; z-index: 100;
+        }
+        .brand { font-size: 24px; font-weight: 800; color: #333; }
+        .wishlist-icon { font-size: 20px; color: #ff4757; }
+
+        /* Search Bar */
+        .search-container { padding: 10px 15px; background: #fff; }
+        .search-bar { 
+            width: 100%; padding: 12px; border: 1px solid #ddd; 
+            border-radius: 25px; background: #f1f1f1; outline: none;
+        }
+
+        /* Banner Slider (Static for now) */
+        .banner-slider { 
+            margin: 15px; height: 150px; background: linear-gradient(45deg, #007bff, #00c6ff);
+            border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: bold; font-size: 20px;
+        }
+
+        /* Category Slider */
+        .categories { 
+            display: flex; overflow-x: auto; padding: 10px 15px; gap: 15px; 
+            scrollbar-width: none; /* Hide scrollbar */
+        }
+        .categories::-webkit-scrollbar { display: none; }
+        .cat-item { 
+            min-width: 80px; text-align: center; font-size: 12px; font-weight: 600; 
+        }
+        .cat-img { width: 60px; height: 60px; background: #ddd; border-radius: 50%; margin-bottom: 5px; }
+
+        /* Product Grid (2 Columns) */
+        .product-grid { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px; 
+        }
+        .p-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .p-img { width: 100%; height: 150px; background: #eee; }
+        .p-info { padding: 10px; }
+        .p-title { font-size: 14px; font-weight: 600; margin-bottom: 5px; height: 35px; overflow: hidden; }
+        .p-price { color: #27ae60; font-weight: 700; font-size: 16px; }
+
+        /* Bottom Navigation */
+        .bottom-nav { 
+            position: fixed; bottom: 0; width: 100%; background: #fff; 
+            display: flex; justify-content: space-around; padding: 12px 0;
+            border-top: 1px solid #eee; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        .nav-item { text-align: center; color: #777; font-size: 12px; text-decoration: none; }
+        .nav-item i { font-size: 20px; display: block; margin-bottom: 2px; }
+        .nav-item.active { color: #007bff; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">D&F</div>
+        <div class="wishlist-icon"><i class="fa-regular fa-heart"></i></div>
+    </header>
+
+    <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search for products...">
+    </div>
+
+    <div class="banner-slider">
+        SPECIAL OFFER - 50% OFF
+    </div>
+
+    <div class="categories">
+        <div class="cat-item"><div class="cat-img"></div>Electronics</div>
+        <div class="cat-item"><div class="cat-item-img"><div class="cat-img"></div>Fashion</div></div>
+        <div class="cat-item"><div class="cat-img"></div>Beauty</div>
+        <div class="cat-item"><div class="cat-img"></div>Home</div>
+        <div class="cat-item"><div class="cat-img"></div>Sports</div>
+    </div>
+
+    <div class="product-grid">
+        <div class="p-card">
+            <div class="p-img"><img src="https://via.placeholder.com/150" width="100%"></div>
+            <div class="p-info">
+                <div class="p-title">D&F Premium T-Shirt</div>
+                <div class="p-price">₹799</div>
+            </div>
+        </div>
+        <div class="p-card">
+            <div class="p-img"><img src="https://via.placeholder.com/150" width="100%"></div>
+            <div class="p-info">
+                <div class="p-title">Wireless Bluetooth Buds</div>
+                <div class="p-price">₹1,499</div>
+            </div>
+        </div>
+        <div class="p-card">
+            <div class="p-img"><img src="https://via.placeholder.com/150" width="100%"></div>
+            <div class="p-info">
+                <div class="p-title">Smart Watch Series 7</div>
+                <div class="p-price">₹2,999</div>
+            </div>
+        </div>
+        <div class="p-card">
+            <div class="p-img"><img src="https://via.placeholder.com/150" width="100%"></div>
+            <div class="p-info">
+                <div class="p-title">Classic Leather Wallet</div>
+                <div class="p-price">₹499</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i>Home</a>
+        <a href="cart.html" class="nav-item"><i class="fa-solid fa-cart-shopping"></i>Cart</a>
+        <a href="profile.html" class="nav-item"><i class="fa-solid fa-user"></i>Profile</a>
+    </div>
+
+</body>
+</html>

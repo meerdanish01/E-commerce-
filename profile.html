@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - D&F</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f8f9fa; padding-bottom: 20px; }
+
+        /* Header */
+        header { background: #fff; padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #eee; }
+        header i { font-size: 20px; margin-right: 15px; cursor: pointer; }
+        header h2 { font-size: 18px; flex: 1; }
+
+        /* Profile Top Section */
+        .profile-header { background: #fff; padding: 30px 20px; text-align: center; margin-bottom: 10px; }
+        .profile-img { width: 100px; height: 100px; background: #ddd; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #666; overflow: hidden; }
+        .profile-img img { width: 100%; height: 100%; object-fit: cover; }
+        .user-name { font-size: 20px; font-weight: bold; color: #333; }
+        .user-email { font-size: 14px; color: #777; }
+
+        /* Menu Options */
+        .menu-container { background: #fff; margin-top: 10px; }
+        .menu-item { 
+            display: flex; align-items: center; padding: 18px 20px; 
+            border-bottom: 1px solid #f4f4f4; text-decoration: none; color: #333; 
+            cursor: pointer; transition: 0.2s;
+        }
+        .menu-item:active { background: #f0f0f0; }
+        .menu-item i:first-child { width: 30px; font-size: 18px; color: #007bff; }
+        .menu-item span { flex: 1; font-size: 15px; font-weight: 500; }
+        .menu-item i:last-child { color: #ccc; font-size: 14px; }
+
+        .logout { color: #ff4757 !important; border-top: 10px solid #f8f9fa; }
+        .logout i { color: #ff4757 !important; }
+
+        /* Sub Pages (Hidden by Default) */
+        .sub-page { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: #f8f9fa; z-index: 1000; display: none; overflow-y: auto;
+        }
+
+        /* Orders Card */
+        .order-card { background: #fff; margin: 10px; padding: 15px; border-radius: 8px; border: 1px solid #eee; }
+        .order-status { font-size: 12px; font-weight: bold; color: #27ae60; text-transform: uppercase; }
+        .order-details { display: flex; margin-top: 10px; }
+        .order-img { width: 50px; height: 50px; background: #eee; border-radius: 5px; margin-right: 15px; }
+
+        /* Edit Form */
+        .edit-form { padding: 20px; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 13px; color: #666; margin-bottom: 5px; }
+        .input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+        .save-btn { width: 100%; padding: 15px; background: #007bff; color: white; border: none; border-radius: 8px; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <i class="fa-solid fa-arrow-left" onclick="window.location.href='shop.html'"></i>
+        <h2>My Account</h2>
+    </header>
+
+    <div class="profile-header">
+        <div class="profile-img">
+            <i class="fa-solid fa-user"></i>
+        </div>
+        <div class="user-name">Guest User</div>
+        <div class="user-email">user@example.com</div>
+    </div>
+
+    <div class="menu-container">
+        <div class="menu-item" onclick="showPage('orders-page')">
+            <i class="fa-solid fa-box"></i>
+            <span>My Orders</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </div>
+        <div class="menu-item" onclick="showPage('edit-page')">
+            <i class="fa-solid fa-user-pen"></i>
+            <span>Edit Profile</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </div>
+        <div class="menu-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Saved Addresses</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </div>
+        <div class="menu-item logout" onclick="handleLogout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <div id="orders-page" class="sub-page">
+        <header>
+            <i class="fa-solid fa-arrow-left" onclick="hidePage('orders-page')"></i>
+            <h2>My Orders</h2>
+        </header>
+        <div class="order-card">
+            <div class="order-status">Delivered on Oct 24</div>
+            <div class="order-details">
+                <div class="order-img"></div>
+                <div>
+                    <div style="font-weight: 600;">D&F Wireless Headphones</div>
+                    <div style="font-size: 13px; color: #777;">Size: One Size | Qty: 1</div>
+                </div>
+            </div>
+        </div>
+        <div class="order-card">
+            <div class="order-status" style="color: #f39c12;">Shipped</div>
+            <div class="order-details">
+                <div class="order-img"></div>
+                <div>
+                    <div style="font-weight: 600;">D&F Cotton T-Shirt</div>
+                    <div style="font-size: 13px; color: #777;">Size: M | Qty: 2</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-page" class="sub-page">
+        <header>
+            <i class="fa-solid fa-arrow-left" onclick="hidePage('edit-page')"></i>
+            <h2>Edit Profile</h2>
+        </header>
+        <div class="edit-form">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" value="Guest User">
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" value="user@example.com">
+            </div>
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" value="+91 9876543210">
+            </div>
+            <button class="save-btn" onclick="alert('Profile Updated!')">Save Changes</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+        function hidePage(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+        function handleLogout() {
+            if(confirm("Kya aap logout karna chahte hain?")) {
+                window.location.href = "index.html"; // Login page par bhejein
+            }
+        }
+    </script>
+
+</body>
+</html>

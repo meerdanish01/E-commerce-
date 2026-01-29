@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - D&F</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f8f9fa; padding-bottom: 20px; }
+
+        /* Header */
+        header { 
+            background: #fff; padding: 15px; display: flex; align-items: center; 
+            border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100;
+        }
+        header i { font-size: 20px; margin-right: 15px; cursor: pointer; }
+        header h2 { font-size: 18px; }
+
+        /* Wishlist Grid (2 Columns) */
+        .wishlist-grid { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; 
+        }
+        .wish-card { 
+            background: #fff; border-radius: 10px; overflow: hidden; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative;
+        }
+        .wish-img { width: 100%; height: 160px; background: #eee; position: relative; }
+        .wish-img img { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* Remove Icon */
+        .remove-wish { 
+            position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.8); 
+            width: 28px; height: 28px; border-radius: 50%; display: flex; 
+            align-items: center; justify-content: center; color: #777; font-size: 14px;
+        }
+
+        .wish-info { padding: 10px; }
+        .wish-title { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 5px; height: 35px; overflow: hidden; }
+        .wish-price { color: #27ae60; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+
+        /* Action Button */
+        .btn-move-cart { 
+            width: 100%; padding: 10px; background: #fff; border: 1px solid #007bff; 
+            color: #007bff; border-radius: 5px; font-weight: bold; font-size: 13px; cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-move-cart:active { background: #007bff; color: #fff; }
+
+        /* Empty Wishlist Message */
+        .empty-msg { text-align: center; padding: 50px 20px; display: none; }
+        .empty-msg i { font-size: 60px; color: #ddd; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <i class="fa-solid fa-arrow-left" onclick="window.location.href='shop.html'"></i>
+        <h2>My Wishlist (3 Items)</h2>
+    </header>
+
+    <div class="wishlist-grid">
+        <div class="wish-card">
+            <div class="wish-img">
+                <img src="https://via.placeholder.com/150" alt="Product">
+                <div class="remove-wish"><i class="fa-solid fa-trash"></i></div>
+            </div>
+            <div class="wish-info">
+                <div class="wish-title">D&F Premium T-Shirt</div>
+                <div class="wish-price">₹799</div>
+                <button class="btn-move-cart">Move to Cart</button>
+            </div>
+        </div>
+
+        <div class="wish-card">
+            <div class="wish-img">
+                <img src="https://via.placeholder.com/150" alt="Product">
+                <div class="remove-wish"><i class="fa-solid fa-trash"></i></div>
+            </div>
+            <div class="wish-info">
+                <div class="wish-title">Smart Watch Series 7</div>
+                <div class="wish-price">₹2,999</div>
+                <button class="btn-move-cart">Move to Cart</button>
+            </div>
+        </div>
+
+        <div class="wish-card">
+            <div class="wish-img">
+                <img src="https://via.placeholder.com/150" alt="Product">
+                <div class="remove-wish"><i class="fa-solid fa-trash"></i></div>
+            </div>
+            <div class="wish-info">
+                <div class="wish-title">Leather Wallet Black</div>
+                <div class="wish-price">₹499</div>
+                <button class="btn-move-cart">Move to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-msg">
+        <i class="fa-solid fa-heart-crack"></i>
+        <h3>Aapki Wishlist khaali hai!</h3>
+        <p style="color:#777">Kuch pasand karke yahan save karein.</p>
+    </div>
+
+</body>
+</html>
